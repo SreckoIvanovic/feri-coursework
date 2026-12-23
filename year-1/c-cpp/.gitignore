@@ -1,0 +1,23 @@
+# Build outputs
+build/
+cmake-build-*/
+Debug/
+Release/
+*.o
+*.obj
+*.exe
+*.out
+
+# IDE/editor files
+.idea/
+.vs/
+.vscode/
+*.user
+
+# OS/temp files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.zip
