@@ -1,0 +1,52 @@
+﻿<Window x:Class="MultimedijskiPredvajalnik.AddWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodaj medij"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Naslov:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="TbTitle"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Avtor:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="TbArtist"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Žanr:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1" x:Name="TbGenre"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Video (.mp4):" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="TbFile" IsReadOnly="True"/>
+        <Button Grid.Row="3" Grid.Column="2" Content="Izberi..." Margin="6,0,0,0" Click="PickVideo_Click"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Slika (.jpeg):" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+            <Image x:Name="ImgPreview"
+                   Width="80" Height="56" Stretch="Uniform" Margin="0,0,8,0"
+                   MouseLeftButtonUp="ImgPreview_MouseLeftButtonUp"  
+                Cursor="Hand"/>
+                <!-- kursor ruke -->
+                <Button Content="Izberi sliko..." Click="PickImage_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Prekliči" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Content="Dodaj" Click="Ok_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
