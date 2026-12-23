@@ -14,4 +14,4 @@ Archived first-year programming coursework covering introductory C++, object-ori
 
 ## Notes
 
-This repository is a cleaned coursework archive. Original local folder names, student-number filenames, IDE files, and build outputs were removed before publishing.
+This is a cleaned coursework archive. Original local folder names, student-number filenames, IDE files, and build outputs were removed before publishing.

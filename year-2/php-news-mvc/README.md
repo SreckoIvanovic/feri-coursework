@@ -2,7 +2,7 @@
 
 Small PHP/MySQL coursework project that implements a simple MVC-style news application.
 
-The app includes article listing, article detail pages, article creation/editing, user registration/login, profile editing, and password changes. The original local database dump was cleaned for portfolio publication, so this repository includes only the schema and no personal seed data.
+The app includes article listing, article detail pages, article creation/editing, user registration/login, profile editing, and password changes. The original local database dump was cleaned for portfolio publication, so the folder includes only the schema and no personal seed data.
 
 ## Features
 

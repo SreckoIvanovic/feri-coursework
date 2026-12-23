@@ -2,7 +2,7 @@
 
 Cleaned collection of C++ coursework assignments from the Programming II course.
 
-The repository keeps the source files and per-assignment CMake projects while removing IDE metadata, build outputs, archives, and local machine files. Each numbered folder is an independent assignment or exercise set.
+The collection keeps the source files and per-assignment CMake projects while removing IDE metadata, build outputs, archives, and local machine files. Each numbered folder is an independent assignment or exercise set.
 
 ## Topics Covered
 
@@ -41,8 +41,8 @@ cmake -S . -B cmake-build-debug
 cmake --build cmake-build-debug
 ```
 
-Because these are separate coursework assignments, there is no single root build for the whole repository.
+Because these are separate coursework assignments, there is no single build for all of them.
 
 ## Notes
 
-This repository is intended as a portfolio archive showing progression through C++ and object-oriented programming coursework.
+The assignments show the progression through C++ and object-oriented programming.

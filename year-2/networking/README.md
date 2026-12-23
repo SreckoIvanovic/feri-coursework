@@ -2,7 +2,7 @@
 
 Collection of small networking assignments from university coursework.
 
-The repository groups C++ and Python client/server exercises into one clean portfolio archive. IDE metadata, build outputs, and submitted ZIP archives were removed.
+The folder holds C++ and Python client/server exercises. IDE metadata, build outputs, and submitted ZIP archives were removed.
 
 ## Contents
 

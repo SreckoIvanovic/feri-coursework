@@ -32,4 +32,4 @@ Run individual scripts from their assignment folders.
 
 ## Notes
 
-This repository was cleaned for portfolio presentation. Submitted ZIP files and Python cache files were removed.
+The code was cleaned before publishing. Submitted ZIP files and Python cache files were removed.
