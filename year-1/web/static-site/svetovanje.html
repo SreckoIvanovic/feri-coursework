@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+    <head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="keywords" content="USS,Feri,HTML">
+    <meta name="author" content="Srećko Ivanović">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+Moja spletna stran
+        </title>
+    </head>
+    <body>
+        <header>
+            <h1>
+                Srećkova spletna stran
+            </h1>
+            <nav>
+                <ul>
+                    <li> <a href="index.html"> Domov </a></li>
+                    <li> <a href="izdelki.html"> Izdelki </a></li>
+                    <li> <a href="svetovanje.html"> Svetovanje </a></li>
+                    <li> <a href="https://estudij.um.si" target="_blank">Vaje</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="vsebina"> <!-- Dodajemo kontejner za sadržaj -->
+    <h1>Svetovanje</h1>
+<h2>Kontaktni podatki:</h2>
+    <form action="svetovanje.html" method="GET">
+        <table>
+            <tr>
+                <td><label for="ime">Ime in priimek:</label></td>
+                <td><input type="text" id="ime" name="ime" required></td>
+            </tr>
+            <tr>
+                <td><label for="grad">Kraj:</label></td>
+                <td>
+                    <input list="gradovi" id="grad" name="grad" autocomplete="on" required>
+                    <datalist id="gradovi">
+                        <option value="Ljubljana">
+                        <option value="Maribor">
+                        <option value="Celje">
+                        <option value="Kranj">
+                        <option value="Velenje">
+                    </datalist>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="email">Elektronska pošta:</label></td>
+                <td><input type="email" id="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td><label>Vrsta računalnika:</label></td>
+                <td>
+                    <input type="radio" id="staticni" name="vrsta" value="Staticni" required>
+                    <label for="staticni">Namizni</label>
+                    <input type="radio" id="prenosni" name="vrsta" value="Prenosni">
+                    <label for="prenosni">Prenosni</label>
+                    <input type="radio" id="all_in_one" name="vrsta" value="All-In-One">
+                    <label for="all_in_one">All-In-One</label>
+                </td>
+            </tr>
+            <tr>
+                <td><label>Namen uporabe:</label></td>
+                <td>
+                    <input type="checkbox" name="namera" value="Igranje igara"> Igranje iger
+                    <input type="checkbox" name="namera" value="Video obrada"> Video obdelava
+                    <input type="checkbox" name="namera" value="3D modelovanje"> 3D modeliranje
+                    <input type="checkbox" name="namera" value="Mašinsko učenje"> Strojno učenje
+                </td>
+            </tr>
+            <tr>
+                <td><label for="komentar">Komentar:</label></td>
+                <td><textarea id="komentar" name="komentar" rows="10" cols="60" required></textarea></td>
+            </tr>
+            <tr>
+                <td><input type="submit" value="Pošlji"></td>
+            </tr>
+        </table>
+    </form>
+</div> <!-- Zatvaramo kontejner za sadržaj -->
+</body>
+</html>

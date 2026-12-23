@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadatak</title>
+    <!-- Uključivanje jQuery biblioteke za dinamičke manipulacije DOM-om -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* Globalni stilovi za telo dokumenta */
+        body {
+            font-family: Arial, sans-serif; /* Stil fonta */
+            margin: 20px; /* Margina stranice */
+        }
+        /* Stil za selektovanu kategoriju */
+        .active {
+            font-weight: bold; /* Deblji font */
+            color: red; /* Crvena boja */
+        }
+        /* Stil za tabelu */
+        table {
+            width: 100%; /* Tabela zauzima celu širinu */
+            border-collapse: collapse; /* Spajanje granica ćelija */
+            margin-top: 10px; /* Margina iznad tabele */
+        }
+        /* Stil za granice tabele i ćelija */
+        table, th, td {
+            border: 1px solid black; /* Crna ivica */
+        }
+        /* Stil za sadržaj ćelija */
+        th, td {
+            padding: 8px; /* Unutrašnji razmak */
+            text-align: left; /* Levo poravnat tekst */
+        }
+        /* Stil za selektovane zadatke */
+        .selected {
+            background-color: #f8d7da; /* Svetloružičasta pozadina */
+        }
+        /* Stil za kontrolne elemente */
+        .controls {
+            margin: 10px 0; /* Margina između kontrola i sadržaja */
+        }
+    </style>
+</head>
+<body>
+    <!-- Sekcija za rad sa kategorijama -->
+    <div>
+        <h2>Kategorije</h2>
+        <div class="controls">
+            <!-- Input za unos nove kategorije -->
+            <input type="text" id="categoryInput" placeholder="Dodaj kategoriju">
+            <!-- Dugme za dodavanje nove kategorije -->
+            <button id="addCategory">Dodaj</button>
+            <!-- Dugme za brisanje selektovane kategorije -->
+            <button id="deleteCategory">Obriši</button>
+        </div>
+        <!-- Lista kategorija -->
+        <ul id="categories">
+            <li>Vaje</li> <!-- Primer postojeće kategorije -->
+            <li>Treningi</li> <!-- Primer postojeće kategorije -->
+            <li>Projekt</li> <!-- Primer postojeće kategorije -->
+        </ul>
+    </div>
+    <!-- Sekcija za rad sa zadacima -->
+    <div>
+        <h2>Opravila</h2>
+        <div class="controls">
+            <!-- Input za unos opisa zadatka -->
+            <input type="text" id="taskInput" placeholder="Dodaj opis zadatka">
+            <!-- Dugme za dodavanje novog zadatka -->
+            <button id="addTask">Dodaj</button>
+        </div>
+        <!-- Tabela za prikaz zadataka -->
+        <table id="tasks">
+            <thead>
+                <tr>
+                    <th>#</th> <!-- Kolona za redni broj zadatka -->
+                    <th>Opis</th> <!-- Kolona za opis zadatka -->
+                    <th>Kategorija</th> <!-- Kolona za kategoriju zadatka -->
+                    <th>Datum unosa</th> <!-- Kolona za datum unosa zadatka -->
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Ovaj deo će se dinamički popunjavati pomoću JavaScript-a -->
+            </tbody>
+        </table>
+        <!-- Dugme za brisanje selektovanih zadataka -->
+        <button id="deleteTask">Obriši</button>
+    </div>
+    <!-- Povezivanje eksternog JavaScript fajla -->
+    <script>
+        $(document).ready(function() {
+            let taskCount = 0; // Brojač zadataka
+
+            // Dodavanje nove kategorije
+            $('#addCategory').click(function() {
+                const newCategory = $('#categoryInput').val().trim(); // Unos kategorije
+                if (newCategory) {
+                    $('#categories').append(`<li>${newCategory}</li>`); // Dodavanje u listu
+                    $('#categoryInput').val(''); // Brisanje inputa
+                }
+            });
+
+            // Selektovanje kategorije
+            $(document).on('click', '#categories li', function() {
+                $('#categories li').removeClass('active'); // Uklanja selekciju
+                $(this).addClass('active'); // Postavlja novu selekciju
+            });
+
+            // Brisanje selektovane kategorije
+            $('#deleteCategory').click(function() {
+                $('#categories li.active').remove(); // Briše aktivnu kategoriju
+            });
+
+            // Dodavanje novog zadatka
+            $('#addTask').click(function() {
+                const taskDescription = $('#taskInput').val().trim(); // Unos opisa zadatka
+                const selectedCategory = $('#categories li.active').text(); // Izabrana kategorija
+                const currentDate = new Date().toISOString(); // Trenutni datum
+                if (taskDescription && selectedCategory) {
+                    taskCount++; // Brojač zadataka
+                    $('#tasks tbody').append(`
+                        <tr>
+                            <td>${taskCount}</td> <!-- Redni broj -->
+                            <td>${taskDescription}</td> <!-- Opis zadatka -->
+                            <td>${selectedCategory}</td> <!-- Kategorija -->
+                            <td>${currentDate}</td> <!-- Datum unosa -->
+                        </tr>
+                    `);
+                    $('#taskInput').val(''); // Brisanje inputa
+                } else {
+                    alert('Morate uneti opis zadatka i izabrati kategoriju!'); // Upozorenje
+                }
+            });
+
+            // Selektovanje zadatka
+            $(document).on('click', '#tasks tbody tr', function() {
+                $(this).toggleClass('selected'); // Dodavanje/uklanjanje selekcije
+            });
+
+            // Brisanje selektovanih zadataka
+            $('#deleteTask').click(function() {
+                $('#tasks tbody tr.selected').remove(); // Briše selektovane zadatke
+            });
+        });
+    </script>
+</body>
+</html>

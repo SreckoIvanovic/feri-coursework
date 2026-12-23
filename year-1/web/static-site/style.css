@@ -1,0 +1,164 @@
+/* Svi elementi koriste box-sizing: border-box */
+* {
+    box-sizing: border-box;
+}
+
+/* Resetovanje margina i postavljanje osnovnih stilova za html i body */
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4; /* Pozadinska boja po želji */
+    font-family: 'Open Sans', sans-serif; /* Uključi sopstvenu font porodicu */
+}
+
+/* Stilizacija za sve naslove */
+h1, h2, h3 {
+    margin: 0;
+}
+
+/* Stilizacija za glavni header */
+header {
+    position: fixed; /* Header ostaje na vrhu ekrana */
+    top: 0;
+    width: 100%;
+    background-color: #333; /* Pozadinska boja headera */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    z-index: 1000; /* Osigurava da header ostane iznad svih elemenata */
+}
+
+/* Stilizacija za naslov u headeru (h1) */
+header h1 {
+    background-color: #444; /* Pozadinska boja naslova */
+    color: white; /* Boja teksta */
+    padding: 10px;
+    text-align: center;
+}
+
+/* Stilizacija za navigaciju */
+nav ul {
+    list-style-type: none; /* Uklanja oznake sa liste */
+    padding: 0;
+    margin: 0;
+    display: flex; /* Elementi se prikazuju vodoravno */
+    justify-content: center;
+    background-color: #555; /* Pozadinska boja navigacije */
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+nav ul li a {
+    display: block;
+    padding: 16px;
+    text-decoration: none; /* Uklanja podvlačenje sa linkova */
+    color: white; /* Boja linkova */
+    text-align: center;
+}
+
+nav ul li a:hover {
+    background-color: #777; /* Pozadinska boja prilikom hovera */
+}
+
+/* Glavni kontejner za sadržaj */
+.vsebina {
+    width: 100%;
+    max-width: 1000px; /* Maksimalna širina 1000px */
+    margin: 120px auto; /* Povećaj marginu na vrhu */
+    padding: 20px;
+    background-color: white; /* Pozadina sadržaja */
+}
+
+/* Stil za kartice */
+.card {
+    background-color: #eee;
+    margin: 1%;
+    padding: 10px;
+    text-align: center;
+}
+
+.card h2 {
+    padding: 10px;
+    background-color: #ddd;
+    color: #333;
+}
+
+/* Stilovi za slike u karticama */
+.card img {
+    width: 100%;
+    height: auto;
+}
+
+/* Stilizacija za formular na stranici svetovanje */
+form label {
+    display: inline-block;
+    width: 180px;
+}
+
+form input[type="text"], form textarea {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+form input[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #666;
+}
+
+.card h3 {
+    padding: 10px;
+    margin: 0;
+    height: 40px;
+    background-color: #ccc;
+    color: #333;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Da slika zadrži proporcije */
+    display: block;
+}
+
+.card .opis {
+    height: 160px;
+    padding: 5px;
+    overflow: auto; /* Ako je sadržaj veći od prostora, pojaviće se scrollbar */
+}
+
+/* Medijske upite za responzivnost */
+@media screen and (max-width: 600px) {
+    .card {
+        width: 100%;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    form input[type="text"], form textarea {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 601px) and (max-width: 1000px) {
+    .card {
+        width: 48%;
+    }
+}

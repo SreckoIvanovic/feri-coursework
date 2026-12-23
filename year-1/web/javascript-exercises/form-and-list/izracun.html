@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8"> <!-- Postavlja enkodiranje stranice na UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Omogućava responzivni dizajn -->
+    <title>Izračunavanje Operacija</title>
+    <style>
+        /* Stil za osnovni font i margine */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+        }
+        /* Klasa za pozitivan broj (zelena boja) */
+        .pozitivan {
+            color: green;
+            font-weight: bold;
+        }
+        /* Klasa za negativan broj (crvena boja) */
+        .negativan {
+            color: red;
+            font-weight: bold;
+        }
+        /* Klasa za prikaz greške */
+        .greska {
+            color: red;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Izračunavanje Operacija sa Brojevima</h1> <!-- Naslov stranice -->
+    <div id="rezultati"></div> <!-- Div za prikaz rezultata -->
+    <script>
+        // Funkcija za formatiranje brojeva u odgovarajuću boju (pozitivni = zeleni, negativni = crveni)
+        function formatirajBroj(broj) {
+            let klasa = (broj >= 0) ? 'pozitivan' : 'negativan'; // Određuje klasu na osnovu vrednosti
+            return `<span class="${klasa}">${broj}</span>`; // Vraća broj obojen u zavisnosti od klase
+        }
+
+        // Unos brojeva preko prompta
+        let A = prompt("Unesite prvi broj A:"); // Traži od korisnika da unese prvi broj
+        let B = prompt("Unesite drugi broj B:"); // Traži od korisnika da unese drugi broj
+
+        // Provera da li su unosi validni brojevi
+        if (isNaN(A) || isNaN(B)) { // Proverava da li je unos broj
+            document.getElementById("rezultati").innerHTML = '<p class="greska">Greška! Unesite validne brojeve.</p>'; // Prikazuje grešku
+        } else {
+            // Konvertuje unete vrednosti u brojeve
+            A = Number(A);
+            B = Number(B);
+
+            // Računanje rezultata
+            let zbir = A + B; // Zbir dva broja
+            let razlika = A - B; // Razlika dva broja
+            let proizvod = A * B; // Proizvod dva broja
+            let deljenje = B !== 0 ? (A / B).toFixed(2) : "nije izvedljivo"; // Deljenje sa proverom deljenja nulom
+            let ostatak = B !== 0 ? (A % B) : "nije izvedljivo"; // Ostatak pri deljenju sa proverom deljenja nulom
+            let poredjenje = (A > B) ? "A je veće od B" : (A < B) ? "A je manje od B" : "A je jednako B"; // Poređenje brojeva
+
+            // Priprema HTML sadržaja za prikaz rezultata
+            let prikaz = `
+                <p>A: ${formatirajBroj(A)}</p> <!-- Prikaz prvog broja -->
+                <p>B: ${formatirajBroj(B)}</p> <!-- Prikaz drugog broja -->
+                <p>Zbir: ${formatirajBroj(zbir)}</p> <!-- Prikaz zbira -->
+                <p>Razlika: ${formatirajBroj(razlika)}</p> <!-- Prikaz razlike -->
+                <p>Proizvod: ${formatirajBroj(proizvod)}</p> <!-- Prikaz proizvoda -->
+                <p>Deljenje: ${formatirajBroj(deljenje)}</p> <!-- Prikaz rezultata deljenja -->
+                <p>Ostatak pri deljenju: ${formatirajBroj(ostatak)}</p> <!-- Prikaz ostatka pri deljenju -->
+                <p>${poredjenje}</p> <!-- Prikaz poređenja -->
+            `;
+            // Dodavanje sadržaja u div sa ID-jem "rezultati"
+            document.getElementById("rezultati").innerHTML = prikaz;
+        }
+    </script>
+</body>
+</html>
